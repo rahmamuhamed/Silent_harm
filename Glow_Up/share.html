@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Story</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background-color: #7bb4e3;
+      padding: 1rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      color: #fef3c7;
+    }
+    .container {
+      max-width: 700px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #ec4899;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #db2777;
+    }
+    .story {
+      background-color: #f9fafb;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin-top: 2rem;
+      border-left: 4px solid #7bb4e3;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .story:hover {
+      transform: translateY(-2px);
+      transition: 0.2s;
+    }
+    .comment-box {
+      margin-top: 1rem;
+    }
+    .comment {
+      background: #e5e7eb;
+      padding: 0.7rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .timestamp {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.3rem;
+    }
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #f43f5e;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+    .delete-story-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #f43f5e;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .like-btn {
+      background: none;
+      border: none;
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+    }
+    .like-btn.liked {
+      color: #e63946;
+      font-weight: bold;
+    }
+    .like-btn:hover {
+      text-decoration: underline;
+    }
+    .no-stories {
+      text-align: center;
+      color: #666;
+      margin-top: 2rem;
+      font-style: italic;
+    }
+    .success-message {
+      text-align: center;
+      color: green;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Silent Harm</h1>
+    <nav>
+  
+      <a href="hi.html">Home</a>
+      <a href="rights.html">Know Your Rights</a>
+      <a href="reporting.html">Report</a>
+      <a href="test.html">Support & Help</a>
+      <a href="meet.html">Meet the Team</a>
+      <a href="Volunteer.html">Volunteer</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+      <a href="futuremesafe.html">future me safe</a>
+
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Share Your Story</h2>
+    <form id="story-form">
+      <label for="story">Write your story anonymously:</label>
+      <textarea id="story" rows="6" placeholder="Type your experience..."></textarea>
+      <button type="submit">Post Story</button>
+    </form>
+
+    <div id="stories"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('story-form');
+    const storyInput = document.getElementById('story');
+    const storiesContainer = document.getElementById('stories');
+
+    function getStories() {
+      return JSON.parse(localStorage.getItem('stories') || '[]');
+    }
+
+    function saveStories(stories) {
+      localStorage.setItem('stories', JSON.stringify(stories));
+    }
+
+    function deleteStory(index) {
+      const stories = getStories();
+      stories.splice(stories.length - 1 - index, 1);
+      saveStories(stories);
+      renderStories();
+    }
+
+    function deleteComment(storyIndex, commentIndex) {
+      const stories = getStories();
+      stories[stories.length - 1 - storyIndex].comments.splice(commentIndex, 1);
+      saveStories(stories);
+      renderStories();
+    }
+
+    function toggleLikeStory(index) {
+      const stories = getStories();
+      const story = stories[stories.length - 1 - index];
+      story.liked = !story.liked;
+      story.likes = story.liked ? (story.likes || 0) + 1 : (story.likes || 1) - 1;
+      saveStories(stories);
+      renderStories();
+    }
+
+    function toggleLikeComment(storyIndex, commentIndex) {
+      const stories = getStories();
+      const comment = stories[stories.length - 1 - storyIndex].comments[commentIndex];
+      comment.liked = !comment.liked;
+      comment.likes = comment.liked ? (comment.likes || 0) + 1 : (comment.likes || 1) - 1;
+      saveStories(stories);
+      renderStories();
+    }
+
+    function showMessage(msg) {
+      const div = document.createElement('div');
+      div.className = 'success-message';
+      div.textContent = msg;
+      document.querySelector('.container').prepend(div);
+      setTimeout(() => div.remove(), 3000);
+    }
+
+    function renderStories() {
+      const stories = getStories();
+      storiesContainer.innerHTML = '';
+
+      if (stories.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'no-stories';
+        emptyMsg.textContent = 'No stories yet. Be the first to share.';
+        storiesContainer.appendChild(emptyMsg);
+        return;
+      }
+
+      stories.slice().reverse().forEach((story, index) => {
+        const storyDiv = document.createElement('div');
+        storyDiv.className = 'story';
+
+        const storyText = document.createElement('p');
+        storyText.textContent = story.text;
+
+        const timeStamp = document.createElement('div');
+        timeStamp.className = 'timestamp';
+        timeStamp.textContent = `Posted on ${story.time}`;
+
+        const likeBtn = document.createElement('button');
+        likeBtn.className = 'like-btn';
+        if (story.liked) likeBtn.classList.add('liked');
+        likeBtn.textContent = `♥ Like (${story.likes || 0})`;
+        likeBtn.onclick = () => toggleLikeStory(index);
+
+        const deleteStoryBtn = document.createElement('button');
+        deleteStoryBtn.className = 'delete-story-btn';
+        deleteStoryBtn.textContent = '×';
+        deleteStoryBtn.onclick = () => deleteStory(index);
+
+        const commentsDiv = document.createElement('div');
+        commentsDiv.className = 'comment-box';
+
+        const commentsTitle = document.createElement('h3');
+        commentsTitle.style.color = '#2563eb';
+        commentsTitle.textContent = `Comments (${story.comments.length})`;
+
+        const commentsList = document.createElement('div');
+        commentsList.id = `comments-${index}`;
+
+        story.comments.forEach((c, cIndex) => {
+          const commentDiv = document.createElement('div');
+          commentDiv.className = 'comment';
+
+          const commentText = document.createElement('span');
+          commentText.textContent = `${c.text}`;
+
+          const commentTime = document.createElement('div');
+          commentTime.className = 'timestamp';
+          commentTime.textContent = c.time;
+
+          const likeCommentBtn = document.createElement('button');
+          likeCommentBtn.className = 'like-btn';
+          if (c.liked) likeCommentBtn.classList.add('liked');
+          likeCommentBtn.textContent = `♥ Like (${c.likes || 0})`;
+          likeCommentBtn.onclick = () => toggleLikeComment(index, cIndex);
+
+          const deleteCommentBtn = document.createElement('button');
+          deleteCommentBtn.className = 'delete-btn';
+          deleteCommentBtn.textContent = '×';
+          deleteCommentBtn.onclick = () => deleteComment(index, cIndex);
+
+          commentDiv.appendChild(commentText);
+          commentDiv.appendChild(commentTime);
+          commentDiv.appendChild(likeCommentBtn);
+          commentDiv.appendChild(deleteCommentBtn);
+          commentsList.appendChild(commentDiv);
+        });
+
+        const commentForm = document.createElement('form');
+        commentForm.onsubmit = (e) => postComment(e, index);
+
+        const commentInput = document.createElement('input');
+        commentInput.type = 'text';
+        commentInput.placeholder = 'Write a comment...';
+        commentInput.id = `comment-input-${index}`;
+
+        const commentBtn = document.createElement('button');
+        commentBtn.type = 'submit';
+        commentBtn.textContent = 'Post';
+
+        commentForm.appendChild(commentInput);
+        commentForm.appendChild(commentBtn);
+
+        commentsDiv.appendChild(commentsTitle);
+        commentsDiv.appendChild(commentsList);
+        commentsDiv.appendChild(commentForm);
+
+        storyDiv.appendChild(storyText);
+        storyDiv.appendChild(timeStamp);
+        storyDiv.appendChild(likeBtn);
+        storyDiv.appendChild(deleteStoryBtn);
+        storyDiv.appendChild(commentsDiv);
+
+        storiesContainer.appendChild(storyDiv);
+      });
+    }
+
+    function postComment(event, index) {
+      event.preventDefault();
+      const input = document.getElementById(`comment-input-${index}`);
+      const commentText = input.value.trim();
+      if (!commentText) return;
+
+      const stories = getStories();
+      const newComment = {
+        text: commentText,
+        time: new Date().toLocaleString(),
+        likes: 0,
+        liked: false
+      };
+      stories[stories.length - 1 - index].comments.push(newComment);
+      saveStories(stories);
+      renderStories();
+      input.value = '';
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const text = storyInput.value.trim();
+      if (!text) {
+        showMessage('Please write your story before submitting.');
+        return;
+      }
+      const stories = getStories();
+      const newStory = {
+        text,
+        comments: [],
+        time: new Date().toLocaleString(),
+        likes: 0,
+        liked: false
+      };
+      stories.push(newStory);
+      saveStories(stories);
+      storyInput.value = '';
+      renderStories();
+      showMessage('Your story has been posted anonymously.');
+    });
+
+    renderStories();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f3f4f6;
+      color: #333;
+    }
+    header {
+      background-color: #7bb4e3;
+      padding: 1rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+    }
+    p.subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+    .roles, .why {
+      margin-bottom: 2rem;
+    }
+    h3 {
+      color: #2563eb;
+    }
+    ul {
+      padding-left: 1.5rem;
+    }
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+    form {
+      border-top: 1px solid #ddd;
+      padding-top: 2rem;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #ec4899;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #db2777;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Silent Harm</h1>
+    <nav>
+      <a href="hi.html">Home</a>
+      <a href="share.html">Sare Your Story</a>
+      <a href="reporting.html">Report</a>
+      <a href="test.html">Support & Help</a>
+      <a href="meet.html">Meet the Team</a>
+      <a href="rights.html">Volunteer</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+      <a href="futuremesafe.html">future me safe</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>🤲 Volunteer</h2>
+    <p class="subtitle">Join the movement and be part of something bigger. Help others find their voice.</p>
+
+    <div class="roles">
+      <h3>🔧 Volunteer Roles</h3>
+      <ul>
+        <li>Awareness & Outreach</li>
+        <li>Design & Social Media</li>
+        <li>Content Creation</li>
+        <li>Tech & Web Support</li>
+        <li>Mental Health Advocate</li>
+      </ul>
+    </div>
+
+    <div class="why">
+      <h3>💡 Why Volunteer?</h3>
+      <ul>
+        <li>Make a real difference in people’s lives</li>
+        <li>Gain experience in social impact work</li>
+        <li>Meet and work with a passionate team</li>
+        <li>Receive certificate of participation</li>
+      </ul>
+    </div>
+
+    <form>
+      <h3>📝 Apply to Volunteer</h3>
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Your full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+
+      <label for="age">Age Group</label>
+      <select id="age" required>
+        <option value="">-- Select --</option>
+        <option value="under-18">Under 18</option>
+        <option value="18-25">18 – 25</option>
+        <option value="26+">26 and above</option>
+      </select>
+
+      <label for="role">Preferred Role</label>
+      <select id="role" required>
+        <option value="">-- Select --</option>
+        <option value="outreach">Awareness & Outreach</option>
+        <option value="design">Design & Social Media</option>
+        <option value="content">Content Creation</option>
+        <option value="tech">Tech & Web</option>
+        <option value="advocate">Mental Health Advocate</option>
+      </select>
+
+      <label for="message">Why do you want to volunteer?</label>
+      <textarea id="message" rows="5" placeholder="Tell us a bit about yourself..." required></textarea>
+
+      <button type="submit">Submit Application</button>
+    </form>
+
+    <p class="note">Your information will only be used to contact you regarding volunteering with Silent Harm.</p>
+  </div>
+</body>
+</html>

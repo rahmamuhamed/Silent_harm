@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login & Registration</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: white;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  .header {
+    background: #4a90e2;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .form-toggle { display: flex; justify-content: center; background: #e9efff; }
+  .form-toggle button {
+    flex: 1; padding: 1rem; border: none; background: transparent;
+    font-weight: 600; cursor: pointer; transition: background-color 0.3s ease;
+    font-size: 1rem;
+  }
+  .form-toggle button.active { background: #4a90e2; color: white; }
+  form { padding: 2rem; display: none; }
+  form.active { display: block; }
+  label { display: block; margin-bottom: 0.3rem; font-weight: 600; color: #333; }
+  input[type="text"], input[type="email"], input[type="password"] {
+    width: 100%; padding: 0.7rem 1rem; margin-bottom: 1.2rem;
+    border: 1.5px solid #ccc; border-radius: 6px; font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input:focus { border-color: #4a90e2; outline: none; }
+  button.submit-btn {
+    width: 100%; padding: 0.9rem; background: #4a90e2;
+    border: none; border-radius: 6px; color: white;
+    font-weight: 700; font-size: 1.1rem; cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button.submit-btn:hover { background: #357abd; }
+  .google-btn { background: #DB4437; margin-top: 10px; }
+  .error-message { color: #d93025; font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1rem; }
+  .success-message { color: #2e7d32; font-size: 1rem; margin-bottom: 1rem; text-align: center; }
+  @media (max-width: 400px) { .container { width: 90vw; } }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Login and Registration Form">
+  <div class="header">Welcome</div>
+  <div class="form-toggle" role="tablist" aria-label="Toggle between login and registration">
+    <button id="login-tab" class="active" role="tab" aria-selected="true" aria-controls="login-form" tabindex="0">Login</button>
+    <button id="register-tab" role="tab" aria-selected="false" aria-controls="register-form" tabindex="-1">Register</button>
+  </div>
+
+  <!-- Login Form -->
+  <form id="login-form" class="active" role="tabpanel" aria-labelledby="login-tab" novalidate>
+    <div>
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" name="login-email" required autocomplete="username" />
+      <div class="error-message" id="login-email-error"></div>
+    </div>
+    <div>
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" name="login-password" required autocomplete="current-password" minlength="6" />
+      <div class="error-message" id="login-password-error"></div>
+    </div>
+    <button type="submit" class="submit-btn">Login</button>
+    <button type="button" class="submit-btn google-btn" onclick="googleSignIn()">Sign in with Google</button>
+    <div class="success-message" id="login-success" role="alert" aria-live="polite"></div>
+  </form>
+
+  <!-- Register Form -->
+  <form id="register-form" role="tabpanel" aria-labelledby="register-tab" novalidate>
+    <div>
+      <label for="register-name">Full Name</label>
+      <input type="text" id="register-name" name="register-name" required autocomplete="name" minlength="3" />
+      <div class="error-message" id="register-name-error"></div>
+    </div>
+    <div>
+      <label for="register-email">Email</label>
+      <input type="email" id="register-email" name="register-email" required autocomplete="email" />
+      <div class="error-message" id="register-email-error"></div>
+    </div>
+    <div>
+      <label for="register-password">Password</label>
+      <input type="password" id="register-password" name="register-password" required minlength="6" autocomplete="new-password" />
+      <div class="error-message" id="register-password-error"></div>
+    </div>
+    <div>
+      <label for="register-password-confirm">Confirm Password</label>
+      <input type="password" id="register-password-confirm" name="register-password-confirm" required minlength="6" autocomplete="new-password" />
+      <div class="error-message" id="register-password-confirm-error"></div>
+    </div>
+    <button type="submit" class="submit-btn">Register</button>
+    <div class="success-message" id="register-success" role="alert" aria-live="polite"></div>
+  </form>
+</div>
+
+<!-- Firebase SDK + JS -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  // Firebase config - استبدلي بالقيم الخاصة بمشروعك
+  const firebaseConfig = {
+    apiKey: "AIzaSyCMEu3KlwQzBn-O3ahXnR1zagOENC17zWA",
+    authDomain: "login-b7e45.firebaseapp.com",
+    projectId: "login-b7e45",
+    storageBucket: "login-b7e45.firebasestorage.app",
+    messagingSenderId: "214293835018",
+    appId: "1:214293835018:web:6062ca54a9e43469605ef3",
+    measurementId: "G-DQC25Y7HV9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  // Google Sign-In مع Redirect
+  window.googleSignIn = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      window.location.href = "hi.html"; // تحويل للصفحة الرئيسية
+    } catch (error) {
+      console.error(error);
+      alert('Google sign-in failed.');
+    }
+  };
+
+  // Toggle forms
+  const loginTab = document.getElementById('login-tab');
+  const registerTab = document.getElementById('register-tab');
+  const loginForm = document.getElementById('login-form');
+  const registerForm = document.getElementById('register-form');
+
+  function switchToLogin() {
+    loginTab.classList.add('active');
+    loginTab.setAttribute('aria-selected', 'true');
+    loginTab.setAttribute('tabindex', '0');
+    registerTab.classList.remove('active');
+    registerTab.setAttribute('aria-selected', 'false');
+    registerTab.setAttribute('tabindex', '-1');
+    loginForm.classList.add('active');
+    loginForm.setAttribute('tabindex', '0');
+    registerForm.classList.remove('active');
+    registerForm.setAttribute('tabindex', '-1');
+  }
+
+  function switchToRegister() {
+    registerTab.classList.add('active');
+    registerTab.setAttribute('aria-selected', 'true');
+    registerTab.setAttribute('tabindex', '0');
+    loginTab.classList.remove('active');
+    loginTab.setAttribute('aria-selected', 'false');
+    loginTab.setAttribute('tabindex', '-1');
+    registerForm.classList.add('active');
+    registerForm.setAttribute('tabindex', '0');
+    loginForm.classList.remove('active');
+    loginForm.setAttribute('tabindex', '-1');
+  }
+
+  loginTab.addEventListener('click', switchToLogin);
+  registerTab.addEventListener('click', switchToRegister);
+
+  [loginTab, registerTab].forEach(tab => {
+    tab.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (tab === loginTab) { switchToRegister(); registerTab.focus(); } 
+        else { switchToLogin(); loginTab.focus(); }
+      }
+    });
+  });
+
+  // Validation helpers
+  function showError(input, message) {
+    const errorDiv = document.getElementById(input.id + '-error');
+    errorDiv.textContent = message;
+    input.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(input) {
+    const errorDiv = document.getElementById(input.id + '-error');
+    errorDiv.textContent = '';
+    input.removeAttribute('aria-invalid');
+  }
+
+  // Login form
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    let valid = true;
+    const email = loginForm['login-email'];
+    const password = loginForm['login-password'];
+    if (!email.value.trim()) { showError(email, 'Email is required.'); valid = false; }
+    else clearError(email);
+    if (!password.value.trim()) { showError(password, 'Password is required.'); valid = false; }
+    else clearError(password);
+    if (!valid) return;
+    window.location.href = "dashboard.html"; // Redirect بعد تسجيل الدخول
+  });
+
+  // Register form
+  registerForm.addEventListener('submit', e => {
+    e.preventDefault();
+    let valid = true;
+    const name = registerForm['register-name'];
+    const email = registerForm['register-email'];
+    const password = registerForm['register-password'];
+    const passwordConfirm = registerForm['register-password-confirm'];
+    if (!name.value.trim() || name.value.length < 3) { showError(name,'Name must be at least 3 characters.'); valid=false; } else clearError(name);
+    if (!email.value.trim()) { showError(email,'Email is required.'); valid=false; } else clearError(email);
+    if (!password.value.trim() || password.value.length<6) { showError(password,'Password must be at least 6 characters.'); valid=false; } else clearError(password);
+    if (!passwordConfirm.value.trim() || passwordConfirm.value!==password.value){ showError(passwordConfirm,'Passwords do not match.'); valid=false; } else clearError(passwordConfirm);
+    if (!valid) return;
+    window.location.href = "dashboard.html"; // Redirect بعد التسجيل
+  });
+
+</script>
+
+</body>
+</html>

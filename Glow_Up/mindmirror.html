@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feelings — Silent Harm</title>
+  <meta name="description" content="Write how you feel, get a quick analysis, access support, and track mood on a calendar." />
+  <style>
+    :root{
+      --primary: #7bb4e3;
+      --primary-dark: #589bd2;
+      --accent: #ec4899;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --success: #059669;
+      --danger: #b91c1c;
+      --neutral: #94a3b8;
+      --shadow: rgba(18,38,63,0.07);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Header */
+    header{
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0.9rem 1.25rem;
+      gap:1rem;
+      position:sticky;
+      top:0;
+      z-index:40;
+      box-shadow:0 6px 18px var(--shadow);
+    }
+    .brand{
+      font-weight:800;
+      font-size:1.05rem;
+      letter-spacing:0.2px;
+    }
+    nav{display:flex; gap:.75rem; align-items:center}
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:700;
+      padding:.3rem .5rem;
+      border-radius:6px;
+      transition:background .18s ease, transform .12s ease, color .18s;
+    }
+    nav a:hover{ background:rgba(255,255,255,0.06); transform:translateY(-2px); color:#fff }
+
+    /* Page layout */
+    .page{ max-width:1050px; margin:2rem auto; padding:0 1rem; }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:1.25rem;
+      box-shadow:0 10px 30px var(--shadow);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform:translateY(-4px) }
+
+    .welcome{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      padding:1rem 1.2rem;
+      border-left:6px solid var(--primary);
+      background:linear-gradient(180deg,#f0fbff,#ffffff);
+    }
+    .welcome h2{ margin:0; color:#0f172a; font-size:1.25rem }
+    .welcome p{ margin:.45rem 0 0 0; color:var(--muted) }
+
+    /* Layout columns */
+    .panel{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:1.25rem;
+      margin-top:1rem;
+    }
+    @media (max-width:920px){
+      .panel{ grid-template-columns: 1fr; }
+    }
+
+    /* Input area */
+    label{ font-weight:700; color:#0f172a; display:block; margin-bottom:.35rem }
+    textarea{
+      width:100%;
+      min-height:140px;
+      padding:.9rem;
+      border-radius:10px;
+      border:1px solid #e6eef7;
+      font-size:1rem;
+      resize:vertical;
+      transition:box-shadow .12s ease, transform .08s ease;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+    }
+    textarea:focus{ outline:none; box-shadow:0 8px 20px rgba(27,107,187,0.08); transform:translateY(-1px) }
+
+    .controls{ display:flex; gap:.6rem; align-items:center; margin-top:.8rem; flex-wrap:wrap }
+    .btn{
+      background:var(--primary);
+      color:white;
+      border:none;
+      padding:.6rem .9rem;
+      border-radius:10px;
+      font-weight:800;
+      cursor:pointer;
+      transition:transform .12s ease, background .12s ease, box-shadow .12s;
+    }
+    .btn:hover{ transform:translateY(-3px); background:var(--primary-dark); box-shadow:0 8px 22px rgba(27,107,187,0.08) }
+    .btn.secondary{ background:#eef6ff; color:#0f172a; font-weight:700; box-shadow:none }
+    .btn.ghost{ background:transparent; color:var(--muted); border:1px solid #eef4fb }
+
+    .small{ font-size:.9rem; color:var(--muted) }
+
+    /* Result card */
+    .result{
+      margin-top:.9rem;
+      padding:.9rem;
+      border-radius:10px;
+      background:linear-gradient(180deg,#fbfdff,#ffffff);
+      box-shadow:0 6px 16px rgba(11,85,150,0.03);
+      display:none;
+    }
+    .result strong{ color:#0f172a }
+
+    .links{ margin-top:.6rem; display:flex; gap:.5rem; flex-wrap:wrap }
+    .links a{
+      text-decoration:none;
+      padding:.45rem .7rem;
+      border-radius:8px;
+      background:#eef6ff;
+      color:#0f172a;
+      font-weight:700;
+      transition:box-shadow .12s ease, transform .12s ease;
+    }
+    .links a:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(18,38,63,0.06) }
+
+    /* Calendar */
+    .calendar-card{ padding:1rem; border-radius:12px; background:linear-gradient(180deg,#ffffff,#fbfdff) }
+    .calendar-header{ display:flex; justify-content:space-between; align-items:center; gap:.5rem }
+    .month-title{ font-weight:800; color:#0f172a }
+    .calendar-grid{
+      margin-top:.8rem;
+      display:grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap:8px;
+    }
+    .day{
+      background:#f8fafc;
+      border-radius:10px;
+      min-height:84px;
+      padding:.55rem;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:space-between;
+      transition:transform .12s ease, box-shadow .12s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .day:hover{ transform:translateY(-6px); box-shadow:0 10px 24px rgba(18,38,63,0.06) }
+    .day .num{ font-weight:800; color:#0f172a; font-size:.95rem }
+    .day .dot{ width:12px; height:12px; border-radius:999px; margin-left:auto }
+
+    /* sentiment colors (stronger) */
+    .s-positive{ background: linear-gradient(180deg,#e6ffef,#d1fae5); }
+    .s-neutral{ background: linear-gradient(180deg,#f8fafc,#f3f4f6); }
+    .s-negative{ background: linear-gradient(180deg,#fff1f2,#fee2e2); }
+
+    .dot-positive{ background:#059669 }
+    .dot-neutral{ background:#64748b }
+    .dot-negative{ background:#b91c1c }
+
+    .legend{ margin-top:.6rem; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap }
+    .legend .item{ display:flex; gap:.45rem; align-items:center; font-weight:700; color:var(--muted) }
+    .legend .box{ width:14px; height:14px; border-radius:4px; display:inline-block }
+
+    /* modal */
+    .modal{
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+      background:rgba(4,8,15,0.45); visibility:hidden; opacity:0; transition:opacity .18s ease; z-index:60;
+    }
+    .modal.open{ visibility:visible; opacity:1 }
+    .modal-card{
+      width:100%; max-width:720px; background:var(--card); padding:1rem 1.15rem; border-radius:12px;
+      box-shadow:0 14px 48px rgba(18,38,63,0.22);
+    }
+    .modal-card h3{ margin:0 0 .5rem 0 }
+    .modal-actions{ display:flex; gap:.5rem; justify-content:flex-end; margin-top:.8rem }
+
+    /* subtle entrance animations */
+    .fade-up { opacity:0; transform:translateY(8px); animation: fadeUp .45s ease forwards }
+    @keyframes fadeUp { to { opacity:1; transform:none } }
+
+    footer{
+      margin-top:2rem; padding:1.25rem; text-align:center; color:var(--muted); font-size:.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header (same style as your site) -->
+  <header>
+    <div class="brand">Silent Harm</div>
+    <nav aria-label="Main navigation">
+      <a href="hi.html">Home</a>
+      <a href="share.html">Share Your Story</a>
+      <a href="reporting.html">Report</a>
+      <a href="rights.html">Know Your Rights</a>
+      <a href="feelings.html" aria-current="page">Feelings</a>
+      <a href="Volunteer.html">Volunteer</a>
+      <a href="meet.html">Meet the Team</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="card welcome fade-up" aria-labelledby="welcomeTitle" role="region">
+      <div style="display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap">
+        <div>
+          <h2 id="welcomeTitle" style="margin-bottom:.25rem">This space is for your feelings</h2>
+          <p class="small">Write freely — this is a private place for you to express how you feel. After you share, we'll give a quick, gentle read of your message and suggestions if you need support.</p>
+        </div>
+        <div style="min-width:220px; text-align:right">
+          <button class="btn secondary" id="quickTipBtn" title="Quick breathing tip">Quick breathing tip</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel">
+      <!-- LEFT: Input & result -->
+      <section class="card fade-up" style="min-height:320px" aria-labelledby="inputTitle">
+        <h3 id="inputTitle">Write how you feel now</h3>
+        <label for="feelInput" class="small">Be honest — write anything you want. (Ctrl/Cmd + Enter to analyze)</label>
+        <textarea id="feelInput" aria-describedby="inputDesc" placeholder="Type your thoughts, feelings, or a short vent..."></textarea>
+
+        <div class="controls" style="margin-top:.8rem">
+          <button class="btn" id="analyzeBtn">Analyze</button>
+          <button class="btn secondary" id="saveToDiaryBtn">Save to Diary</button>
+          <button class="btn ghost" id="clearBtn" title="Clear text">Clear</button>
+          <div style="flex:1"></div>
+          <div class="small" id="lastAction">No recent action</div>
+        </div>
+
+        <div class="result" id="resultCard" aria-live="polite">
+          <div><strong>Result:</strong> <span id="resultLabel"></span></div>
+          <div class="links" id="resultLinks" style="margin-top:.5rem"></div>
+          <div class="small" id="advice" style="margin-top:.6rem"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Calendar -->
+      <aside class="calendar-card fade-up" aria-labelledby="calendarTitle">
+        <div class="calendar-header">
+          <div>
+            <div class="month-title" id="monthTitle"></div>
+            <div class="small" id="yearTitle"></div>
+          </div>
+          <div>
+            <button class="btn secondary" id="prevMonth">&larr;</button>
+            <button class="btn secondary" id="nextMonth">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Emotional calendar">
+          <!-- days injected by JS -->
+        </div>
+
+        <div class="legend" aria-hidden="false" style="margin-top:.8rem">
+          <div class="item"><span class="box" style="background:#d1fae5"></span> Positive</div>
+          <div class="item"><span class="box" style="background:#f3f4f6"></span> Neutral</div>
+          <div class="item"><span class="box" style="background:#fee2e2"></span> Negative</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- modal for day detail -->
+    <div class="modal" id="dayModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <h3 id="modalTitle">Day details</h3>
+        <div id="modalDate" class="small" style="color:var(--muted)"></div>
+        <div id="modalText" style="white-space:pre-wrap; margin-top:.6rem; color:#111"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="modalClose">Close</button>
+          <button class="btn" id="modalToDiary">Write to Diary</button>
+          <button class="btn ghost" id="modalDelete">Delete entry</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2025 Silent Harm · Supportive space for young people
+  </footer>
+
+  <script>
+    /* ------------------------------
+       Data structure (localStorage)
+       key: silent_feelings_v2
+       value: {
+         "YYYY-MM-DD": { sentiment: 'positive'|'negative'|'neutral', text: '...', updatedAt: timestamp },
+         ...
+       }
+    ------------------------------ */
+    const STORAGE_KEY = 'silent_feelings_v2';
+
+    // Expanded English keyword lists (you can edit)
+    const negativeWords = [
+      'sad','alone','depressed','hopeless','worthless','useless','hurt','hurtful','angry','hate','anxious',
+      'anxiety','scared','fear','fearful','panic','stressed','stress','overwhelmed','down','upset','miserable',
+      'bad','tired','exhausted','lonely','cry','crying','guilty','ashamed','frustrated','fail','failure'
+    ];
+    const positiveWords = [
+      'happy','joy','joyful','glad','grateful','thankful','hopeful','excited','relieved','peaceful','calm',
+      'content','proud','love','loving','optimistic','positive','good','great','strong','confident','accomplish',
+      'achievement','successful','succeed','fun','cheerful'
+    ];
+    // neutral words are not necessary (we use score)
+
+    /* DOM refs */
+    const feelInput = document.getElementById('feelInput');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const saveToDiaryBtn = document.getElementById('saveToDiaryBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const lastAction = document.getElementById('lastAction');
+
+    const resultCard = document.getElementById('resultCard');
+    const resultLabel = document.getElementById('resultLabel');
+    const resultLinks = document.getElementById('resultLinks');
+    const advice = document.getElementById('advice');
+
+    const calendarGrid = document.getElementById('calendarGrid');
+    const monthTitle = document.getElementById('monthTitle');
+    const yearTitle = document.getElementById('yearTitle');
+    const prevMonth = document.getElementById('prevMonth');
+    const nextMonth = document.getElementById('nextMonth');
+
+    const dayModal = document.getElementById('dayModal');
+    const modalDate = document.getElementById('modalDate');
+    const modalText = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+    const modalToDiary = document.getElementById('modalToDiary');
+    const modalDelete = document.getElementById('modalDelete');
+
+    // helper: read / write storage
+    function loadData(){
+      try{
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch(e){
+        console.error('parse error', e);
+        return {};
+      }
+    }
+    function saveData(obj){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    }
+
+    // sentiment analyzer: simple scoring
+    function analyzeSentiment(text){
+      const t = text.toLowerCase();
+      let score = 0;
+      negativeWords.forEach(w => { if(t.includes(w)) score -= 1; });
+      positiveWords.forEach(w => { if(t.includes(w)) score += 1; });
+      if(score > 0) return 'positive';
+      if(score < 0) return 'negative';
+      return 'neutral';
+    }
+
+    // UI helpers
+    function showResult(sentiment, text){
+      resultCard.style.display = 'block';
+      resultLabel.textContent = sentiment === 'positive' ? 'You seem to be feeling positive' :
+                              sentiment === 'negative' ? 'You seem to be feeling negative' : 'Your mood looks neutral';
+      resultLinks.innerHTML = '';
+      if(sentiment === 'negative'){
+        const a = document.createElement('a'); a.href = 'support.html'; a.textContent = 'Go to Support & Help'; a.setAttribute('role','link');
+        resultLinks.appendChild(a);
+      }
+      const diaryA = document.createElement('a'); diaryA.href = 'diary.html' + (text ? ('?prefill=' + encodeURIComponent(text)) : '');
+      diaryA.textContent = 'Save this to Diary';
+      resultLinks.appendChild(diaryA);
+
+      advice.textContent = sentiment === 'positive' ? 'It is good to notice positive moments — consider writing this in your diary to remember it later.' :
+                          sentiment === 'negative' ? 'If you are struggling, consider reaching out to someone you trust or visit Support & Help for resources.' :
+                          'You may want to check back later or write more to explore how you feel.';
+    }
+
+    // map sentiment to class & dot color
+    function sentimentClass(sent){
+      if(sent === 'positive') return 's-positive';
+      if(sent === 'negative') return 's-negative';
+      return 's-neutral';
+    }
+    function dotClass(sent){
+      if(sent === 'positive') return 'dot-positive';
+      if(sent === 'negative') return 'dot-negative';
+      return 'dot-neutral';
+    }
+
+    /* Calendar logic (month navigation) */
+    let shownYear = (new Date()).getFullYear();
+    let shownMonth = (new Date()).getMonth(); // 0-index
+
+    function buildCalendar(year = shownYear, month = shownMonth){
+      calendarGrid.innerHTML = '';
+      const first = new Date(year, month, 1);
+      const last = new Date(year, month + 1, 0);
+      const daysInMonth = last.getDate();
+      monthTitle.textContent = first.toLocaleString('en-US', { month:'long' });
+      yearTitle.textContent = first.getFullYear();
+
+      const data = loadData();
+
+      // optional: show weekday headers (Mon..Sun) - omitted to keep compact like site style
+
+      for(let d=1; d<=daysInMonth; d++){
+        const date = new Date(year, month, d);
+        const iso = date.toISOString().slice(0,10);
+        const cell = document.createElement('div');
+        cell.className = 'day ' + (data[iso] ? sentimentClass(data[iso].sentiment) : '');
+        cell.dataset.date = iso;
+
+        const num = document.createElement('div'); num.className = 'num'; num.textContent = d;
+        const dot = document.createElement('div'); dot.className = 'dot ' + (data[iso] ? dotClass(data[iso].sentiment) : '');
+        cell.appendChild(num);
+        cell.appendChild(dot);
+
+        cell.addEventListener('click', ()=> onDayClick(iso));
+        calendarGrid.appendChild(cell);
+      }
+    }
+
+    // on analyze button click
+    analyzeBtn.addEventListener('click', ()=> {
+      const text = feelInput.value.trim();
+      if(!text){
+        alert('Please write something to analyze.');
+        return;
+      }
+      const sentiment = analyzeSentiment(text);
+      const dateKey = (new Date()).toISOString().slice(0,10);
+      const data = loadData();
+      data[dateKey] = { sentiment, text, updatedAt: Date.now() };
+      saveData(data);
+      showResult(sentiment, text);
+      lastAction.textContent = 'Saved ' + new Date().toLocaleString();
+      buildCalendar(); // refresh calendar colors
+      // smooth scroll to calendar to show change
+      document.getElementById('calendarGrid').scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+
+    // save to diary button -> redirect with prefill
+    saveToDiaryBtn.addEventListener('click', ()=> {
+      const text = feelInput.value.trim();
+      window.location.href = 'diary.html' + (text ? ('?prefill=' + encodeURIComponent(text)) : '');
+    });
+
+    clearBtn.addEventListener('click', ()=> {
+      feelInput.value = '';
+      resultCard.style.display = 'none';
+      lastAction.textContent = 'Cleared';
+    });
+
+    // modal helpers
+    function onDayClick(iso){
+      const data = loadData();
+      const entry = data[iso];
+      modalDate.textContent = iso;
+      modalText.textContent = entry ? entry.text : '(No entry for this day)';
+      dayModal.classList.add('open');
+      dayModal.setAttribute('aria-hidden','false');
+
+      // modal buttons
+      modalToDiary.onclick = ()=> {
+        const text = entry ? entry.text : '';
+        window.location.href = 'diary.html' + (text ? ('?prefill=' + encodeURIComponent(text)) : '');
+      };
+      modalDelete.onclick = ()=> {
+        if(!entry){ alert('Nothing to delete.'); return; }
+        if(confirm('Delete entry for ' + iso + '?')){
+          delete data; // just to be explicit - not used
+          const obj = loadData();
+          delete obj[iso];
+          saveData(obj);
+          buildCalendar();
+          dayModal.classList.remove('open');
+          dayModal.setAttribute('aria-hidden','true');
+        }
+      };
+    }
+
+    modalClose.addEventListener('click', ()=> {
+      dayModal.classList.remove('open');
+      dayModal.setAttribute('aria-hidden','true');
+    });
+
+    // prev/next month
+    prevMonth.addEventListener('click', ()=> {
+      shownMonth--;
+      if(shownMonth < 0){ shownMonth = 11; shownYear--;}
+      buildCalendar();
+    });
+    nextMonth.addEventListener('click', ()=> {
+      shownMonth++;
+      if(shownMonth > 11){ shownMonth = 0; shownYear++;}
+      buildCalendar();
+    });
+
+    // quick breathing tip
+    document.getElementById('quickTipBtn').addEventListener('click', ()=>{
+      alert('Try this breathing: inhale for 4 seconds, hold 4, exhale 6. Repeat 4 times.');
+    });
+
+    // Ctrl/Cmd + Enter shortcut to analyze
+    document.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){
+        analyzeBtn.click();
+      }
+    });
+
+    // initialize UI
+    buildCalendar();
+
+    // try read ?prefill=... to prefill textarea if user arrived from diary "write to diary" link
+    (function prefillFromQuery(){
+      try{
+        const params = new URLSearchParams(window.location.search);
+        const text = params.get('prefill');
+        if(text){
+          feelInput.value = decodeURIComponent(text);
+          lastAction.textContent = 'Prefilled from link';
+        }
+      }catch(e){}
+    })();
+  </script>
+</body>
+</html>

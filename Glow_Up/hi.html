@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Silent Harm - Home</title>
+  <style>
+    :root {
+      --color-primary: #7bb4e3;
+      --color-primary-dark: #2a6fa1;
+      --color-bg-light-start: #dceefc;
+      --color-bg-light-end: #f8e9f0;
+      --color-text-light: #333;
+      --color-text-muted-light: #666;
+      --color-bg-white: #ffffff;
+
+      --color-bg-dark-start: #1e293b;
+      --color-bg-dark-end: #334155;
+      --color-text-dark: #e2e8f0;
+      --color-text-muted-dark: #94a3b8;
+      --color-bg-dark-card: rgba(71, 85, 105, 0.85);
+      --color-shadow-light: rgba(0,0,0,0.1);
+      --color-shadow-dark: rgba(0,0,0,0.4);
+      --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --border-radius: 14px;
+      --transition-speed: 0.35s;
+    }
+
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-primary);
+      background: linear-gradient(to bottom, var(--color-bg-light-start), var(--color-bg-light-end));
+      color: var(--color-text-light);
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.dark {
+      background: linear-gradient(to bottom, var(--color-bg-dark-start), var(--color-bg-dark-end));
+      color: var(--color-text-dark);
+    }
+
+    header {
+      background-color: var(--color-primary);
+      color: white;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px var(--color-shadow-light);
+      position: relative;
+      user-select: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-family: 'Segoe UI Black', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body.dark header {
+      background-color: var(--color-primary-dark);
+      box-shadow: 0 4px 12px var(--color-shadow-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      background-color: rgba(241, 241, 241, 0.9);
+      padding: 1.2rem 1rem;
+      flex-wrap: wrap;
+      user-select: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom-left-radius: var(--border-radius);
+      border-bottom-right-radius: var(--border-radius);
+      transition: background-color var(--transition-speed);
+    }
+
+    body.dark nav {
+      background-color: rgba(71, 85, 105, 0.85);
+      box-shadow: 0 2px 8px var(--color-shadow-dark);
+    }
+
+    nav a {
+      color: var(--color-text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      position: relative;
+    }
+
+    body.dark nav a {
+      color: var(--color-text-dark);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--color-primary);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--color-primary);
+      outline: none;
+      background-color: rgba(123, 180, 227, 0.15);
+    }
+
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+
+    body.dark nav a:hover,
+    body.dark nav a:focus {
+      color: var(--color-primary);
+      background-color: rgba(123, 180, 227, 0.25);
+    }
+
+    .hero {
+      padding: 4rem 2.5rem;
+      text-align: center;
+      background-color: var(--color-bg-white);
+      max-width: 900px;
+      margin: 3rem auto 4rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 20px var(--color-shadow-light);
+      transition: background-color var(--transition-speed), color var(--transition-speed), box-shadow var(--transition-speed);
+      user-select: none;
+    }
+
+    body.dark .hero {
+      background-color: var(--color-bg-dark-card);
+      box-shadow: 0 8px 20px var(--color-shadow-dark);
+      color: var(--color-text-dark);
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--color-primary-dark);
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    body.dark .hero h1 {
+      color: var(--color-primary);
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--color-text-muted-light);
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    body.dark .hero p {
+      color: var(--color-text-muted-dark);
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      padding: 0 2.5rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-grow: 1;
+    }
+
+    .section-card {
+      background-color: var(--color-bg-white);
+      border-radius: var(--border-radius);
+      padding: 2rem 1.8rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+      transition: transform var(--transition-speed) ease, background-color var(--transition-speed), box-shadow var(--transition-speed);
+      cursor: default;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 180px;
+    }
+
+    body.dark .section-card {
+      background-color: var(--color-bg-dark-card);
+      box-shadow: 0 6px 18px var(--color-shadow-dark);
+      color: var(--color-text-dark);
+    }
+
+    .section-card:hover,
+    .section-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      outline: none;
+      background-color: var(--color-primary);
+      color: white;
+    }
+    
+
+    body.dark .section-card:hover,
+    body.dark .section-card:focus-within {
+      background-color: var(--color-primary-dark);
+      box-shadow: 0 12px 30px var(--color-shadow-dark);
+      color: white;
+    }
+
+    .section-card h2 {
+      color: var(--color-primary-dark);
+      margin-bottom: 0.6rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      transition: color var(--transition-speed);
+      user-select: none;
+    }
+
+    body.dark .section-card h2 {
+      color: var(--color-primary);
+    }
+
+    .section-card:hover h2,
+    .section-card:focus-within h2 {
+      color: white;
+    }
+
+    .section-card p {
+      color: #444;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      font-weight: 500;
+      transition: color var(--transition-speed);
+      user-select: none;
+      flex-grow: 1;
+    }
+
+    body.dark .section-card p {
+      color: var(--color-text-muted-dark);
+    }
+
+    .section-card:hover p,
+    .section-card:focus-within p {
+      color: #e0e7ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem 1rem;
+      background-color: var(--color-primary);
+      color: white;
+      margin-top: auto;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      user-select: none;
+      font-size: 0.95rem;
+      box-shadow: 0 -2px 8px var(--color-shadow-light);
+      transition: background-color var(--transition-speed);
+    }
+
+    body.dark footer {
+      background-color: var(--color-primary-dark);
+      box-shadow: 0 -2px 8px var(--color-shadow-dark);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      nav a {
+        font-size: 1rem;
+      }
+    }
+
+    /* Language and theme toggle container */
+    .top-controls {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .top-controls select,
+    .top-controls button {
+      font-size: 0.95rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.6rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      background-color: white;
+      color: var(--color-primary-dark);
+      user-select: none;
+    }
+
+    body.dark .top-controls select,
+    body.dark .top-controls button {
+      background-color: var(--color-bg-dark-card);
+      color: var(--color-primary);
+      border: 1px solid var(--color-primary);
+      box-shadow: 0 2px 6px var(--color-shadow-dark);
+    }
+
+    .top-controls button {
+      width: 40px;
+      height: 40px;
+      font-size: 1.3rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .top-controls button:hover,
+    .top-controls select:hover {
+      filter: brightness(0.9);
+    }
+
+    /* Screen reader only */
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0,0,0,0) !important;
+      border: 0 !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    Silent Harm
+    <div class="top-controls" aria-label="Language and theme controls">
+      <label for="language-select" class="sr-only">Select Language</label>
+      <select id="language-select" aria-label="Select Language">
+        <option value="en">English</option>
+        <option value="ar">المصري</option>
+      </select>
+      <button id="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <a href="share.html" data-i18n="nav_share" tabindex="0">Share Your Story</a>
+    <a href="rights.html" data-i18n="nav_rights" tabindex="0">Know Your Rights</a>
+    <a href="reporting.html" data-i18n="nav_report" tabindex="0">Report</a>
+    <a href="test.html" data-i18n="nav_test" tabindex="0">Support & Help</a>
+    <a href="meet.html" data-i18n="nav_meet" tabindex="0">Meet the Team</a>
+    <a href="Volunteer.html" data-i18n="nav_volunteer" tabindex="0">Volunteer</a>
+    <a href="futuremesafe.html" data-i18n="nav_futuremesafe" tabindex="0">future me safe</a>
+    <a href="mindmirror.html" data-i18n="nav_mindmirror" tabindex="0">Mind Mirror</a>
+    <a href="login.html" data-i18n="nav_login" tabindex="0">log in</a>
+
+  </nav>
+
+  <section class="hero" role="main">
+    <h1 data-i18n="hero_title">Let Your Voice Be Heard</h1>
+    <p data-i18n="hero_text">
+      You are not alone. Share your experience anonymously, connect with others, and access the support you deserve. Silent Harm is here to listen, protect, and educate.
+    </p>
+  </section>
+
+  <section class="sections" aria-label="Main features">
+    <a class="section-card" href="share.html">
+      <h2>🗣️ Anonymous Stories</h2>
+      <p>Read and post real experiences shared by teens like you, safely and privately.</p>
+    </a>
+
+    <a class="section-card" href="rights.html">
+      <h2>📚 Learn Your Rights</h2>
+      <p>Get educated about your rights at home, school, and online. Knowledge is power.</p>
+    </a>
+
+    <a class="section-card" href="reporting.html">
+      <h2>🛡️ Reporting Tools</h2>
+      <p>Use anonymous tools to report bullying, harassment, or emotional harm.</p>
+    </a>
+
+    <a class="section-card" href="support.html">
+      <h2>🤝 Support & Help</h2>
+      <p>Access helplines, mental health tips, and contact professionals who care.</p>
+    </a>
+
+    <a class="section-card" href="meet.html">
+      <h2>👥 Meet the Team</h2>
+      <p>Learn about the passionate group of young people behind Silent Harm.</p>
+    </a>
+
+    <a class="section-card" href="Volunteer.html">
+      <h2>🤲 Volunteer</h2>
+      <p>Join the movement and be part of something bigger. Help others find their voice.</p>
+    </a>
+
+    <a class="section-card" href="mindmirror.html">
+      <h2>🔮 Mind Mirror</h2>
+      <p>Write about your day, and AI reveals your mood with tips and resources to help.</p>
+    </a>
+
+    <a class="section-card" href="futureme.html">
+      <h2>📨 FutureMe Safe</h2>
+      <p>Write a message to your future self and receive it later with inspiring insights.</p>
+    </a>
+  </section>
+
+  <footer>
+    &copy; 2025 Silent Harm. All rights reserved.
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        nav_share: "Share Your Story",
+        nav_rights: "Know Your Rights",
+        nav_report: "Report",
+        nav_support: "Support & Help",
+        nav_meet: "Meet the Team",
+        nav_volunteer: "Volunteer",
+        hero_title: "Let Your Voice Be Heard",
+        hero_text: "You are not alone. Share your experience anonymously, connect with others, and access the support you deserve. Silent Harm is here to listen, protect, and educate.",
+        section_stories_title: "Anonymous Stories",
+        section_stories_text: "Read and post real experiences shared by teens like you, safely and privately.",
+        section_rights_title: "Learn Your Rights",
+        section_rights_text: "Get educated about your rights at home, school, and online. Knowledge is power.",
+        section_reporting_title: "Reporting Tools",
+        section_reporting_text: "Use anonymous tools to report bullying, harassment, or emotional harm.",
+        section_support_title: "Support & Help",
+        section_support_text: "Access helplines, mental health tips, and contact professionals who care.",
+        section_team_title: "Meet the Team",
+        section_team_text: "Learn about the passionate group of young people behind Silent Harm.",
+        section_volunteer_title: "Volunteer",
+        section_volunteer_text: "Join the movement and be part of something bigger. Help others find their voice."
+      },
+      ar: {
+        nav_share: "احكي قصتك",
+        nav_rights: "اعرف حقوقك يا صاحبي",
+        nav_report: "اعمل بلاغ",
+        nav_support: "الدعم والمساعدة",
+        nav_meet: "تعرف على الفريق",
+        nav_volunteer: "تطوع معانا",
+        hero_title: "خلي صوتك يوصل",
+        hero_text: "إنت مش لوحدك. احكي تجربتك من غير ما حد يعرفك، اتواصل مع غيرك، وخد الدعم اللي تستحقه. Silent Harm دايمًا معاك تسمعك وتحميك وتوعي.",
+        section_stories_title: "قصص مجهولة",
+        section_stories_text: "اقرأ وانشر تجارب حقيقية شاركها شباب زيك بأمان وخصوصية.",
+        section_rights_title: "اعرف حقوقك",
+        section_rights_text: "اتعلم عن حقوقك في البيت والمدرسة وعالنت. المعرفة قوة.",
+        section_reporting_title: "أدوات البلاغ",
+        section_reporting_text: "استخدم أدوات مجهولة للإبلاغ عن التنمر أو التحرش أو الأذى النفسي.",
+        section_support_title: "الدعم والمساعدة",
+        section_support_text: "احصل على خطوط مساعدة، نصائح للصحة النفسية، وتواصل مع محترفين مهتمين.",
+        section_team_title: "تعرف على الفريق",
+        section_team_text: "اعرف عن الفريق الشغوف من الشباب وراء Silent Harm.",
+        section_volunteer_title: "تطوع معانا",
+        section_volunteer_text: "انضم للحركة وكن جزء من حاجة أكبر. ساعد غيرك يلاقي صوته."
+      }
+    };
+
+    // تحديث النصوص حسب اللغة المختارة
+    function updateTranslations(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      // تحديث اتجاه الصفحة واللغة
+      if (lang === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+        document.documentElement.setAttribute('lang', 'ar');
+      } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+        document.documentElement.setAttribute('lang', 'en');
+      }
+    }
+
+    // عناصر التحكم
+    const languageSelect = document.getElementById('language-select');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    // تحميل الإعدادات من localStorage أو تعيين الافتراضيات
+    const savedLang = localStorage.getItem('site-language') || 'en';
+    const savedTheme = localStorage.getItem('site-theme') || 'light';
+
+    // تطبيق اللغة المحفوظة
+    languageSelect.value = savedLang;
+    updateTranslations(savedLang);
+
+    // تطبيق الوضع المحفوظ
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('dark');
+        themeToggleBtn.setAttribute('aria-pressed', 'true');
+        themeToggleBtn.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        themeToggleBtn.setAttribute('aria-pressed', 'false');
+        themeToggleBtn.textContent = '🌙';
+      }
+    }
+    applyTheme(savedTheme);
+
+    // حدث تغيير اللغة
+    languageSelect.addEventListener('change', (e) => {
+      const selectedLang = e.target.value;
+      localStorage.setItem('site-language', selectedLang);
+      updateTranslations(selectedLang);
+    });
+
+    // حدث تبديل الوضع
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.contains('dark');
+      const newTheme = isDark ? 'light' : 'dark';
+      applyTheme(newTheme);
+      localStorage.setItem('site-theme', newTheme);
+    });
+  </script>
+  
+  
+</body>
+</html>

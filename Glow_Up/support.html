@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support & Help</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f3f4f6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #7bb4e3;
+      padding: 1.2rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fef9c3;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 3rem auto;
+      padding: 3rem;
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 2rem;
+      font-size: 2.2rem;
+    }
+
+    .intro-card {
+      background: #e0f2fe;
+      border-left: 6px solid #7bb4e3;
+      padding: 2rem;
+      border-radius: 1rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .intro-card:hover {
+      transform: scale(1.02);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: #f9fafb;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      color: #2563eb;
+      margin-top: 0;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card ul {
+      padding-left: 1rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    /* FAQ section */
+    .faq {
+      margin-bottom: 4rem;
+    }
+    .faq h3 {
+      color: #1e3a8a;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+    .faq-item {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .faq-item:hover {
+      background: #f1f5f9;
+    }
+    .faq-question {
+      font-weight: bold;
+      color: #2563eb;
+    }
+    .faq-answer {
+      display: none;
+      margin-top: 0.5rem;
+      color: #555;
+    }
+
+    /* Contact form section */
+    #contact-section {
+      background: #f0f9ff;
+      padding: 3rem;
+      border-radius: 1rem;
+      display: none;
+      margin-top: 3rem;
+    }
+
+    #contact-section h3 {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #ec4899;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #db2777;
+      transform: scale(1.05);
+    }
+
+    #success-message {
+      display:none;
+      color:green;
+      text-align:center;
+      margin-top:1rem;
+      font-weight: bold;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .show-form-btn {
+      display: block;
+      margin: 0 auto 2rem auto;
+      background-color: #7bb4e3;
+    }
+    .show-form-btn:hover {
+      background-color: #589bd2;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Silent Harm</h1>
+    <nav>
+      <a href="hi.html">Home</a>
+      <a href="share.html">Share Your Story</a>
+      <a href="reporting.html">Report</a>
+      <a href="rights.html">Know Your Rights</a>
+      <a href="meet.html">Meet the Team</a>
+      <a href="Volunteer.html">Volunteer</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+      <a href="futuremesafe.html">Future Me Safe</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>🤝 Support & Help</h2>
+
+    <!-- intro card -->
+    <div class="intro-card">
+      We know life can be heavy sometimes.  
+      This page is here to remind you that you're not alone.  
+      Whenever you feel lost or unheard — we are here to listen, support, and guide you. 💛
+    </div>
+
+    <!-- help sections -->
+    <div class="grid">
+      <div class="card" style="background-color: #e0f2fe;">
+        <h3>☎️ Emergency Helplines</h3>
+        <ul>
+          <li>Child Helpline (Egypt): <strong>16000</strong></li>
+          <li>Psychological Support: <strong>08008880700</strong></li>
+          <li>Cybercrime Hotline: <strong>108</strong></li>
+        </ul>
+      </div>
+
+      <div class="card" style="background-color: #ffe4e6;">
+        <h3>🧘‍♀️ Mental Health Tips</h3>
+        <ul>
+          <li>Talk to someone you trust regularly</li>
+          <li>Write your feelings down in a private journal</li>
+          <li>Practice deep breathing or meditation</li>
+          <li>Limit social media when overwhelmed</li>
+        </ul>
+      </div>
+
+      <div class="card" style="background-color: #fef9c3;">
+        <h3>🌐 Professional Support</h3>
+        <ul>
+          <li><a href="https://nccm-egypt.org" target="_blank">NCCM – Childhood & Motherhood Council</a></li>
+          <li><a href="https://befrienders.org" target="_blank">Befrienders Worldwide</a></li>
+          <li><a href="https://7cups.com" target="_blank">7 Cups – Free Online Therapy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq">
+      <h3>❓ Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <div class="faq-question">Is my identity safe when I share my story?</div>
+        <div class="faq-answer">Yes, your privacy is our top priority. Stories can be shared anonymously without any personal data.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long does it take to get a reply?</div>
+        <div class="faq-answer">Usually within 2–3 days depending on the number of requests.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I delete my shared story later?</div>
+        <div class="faq-answer">Yes, you can request removal at any time by contacting our team.</div>
+      </div>
+    </div>
+
+    <!-- button to show form -->
+    <button class="show-form-btn" id="showFormBtn">Request Private Support</button>
+
+    <!-- Contact Form Section -->
+    <div id="contact-section">
+      <h3>💬 Request Private Support</h3>
+      <form id="supportForm">
+        <label for="name">Your Name (optional)</label>
+        <input type="text" id="name" placeholder="First name or nickname">
+
+        <label for="reason">What do you need support with?</label>
+        <select id="reason">
+          <option value="">-- Select --</option>
+          <option value="bullying">Bullying</option>
+          <option value="harassment">Harassment</option>
+          <option value="mental">Mental Health</option>
+          <option value="neglect">Family Neglect</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="message">Your Message</label>
+        <textarea id="message" rows="5" placeholder="Describe how we can help..."></textarea>
+
+        <label for="email">Email (to respond)</label>
+        <input type="email" id="email" placeholder="example@mail.com">
+
+        <button type="submit">Send Request</button>
+      </form>
+
+      <div id="success-message">
+        تم إرسال طلبك بنجاح 💛 سنقوم بالتواصل معك قريبًا.
+      </div>
+
+      <p class="note">We do not collect or store any personal data unless you choose to share it. Your privacy is our priority.</p>
+    </div>
+  </div>
+
+  <script>
+    // show/hide form section with animation
+    const showBtn = document.getElementById('showFormBtn');
+    const contactSection = document.getElementById('contact-section');
+    showBtn.addEventListener('click', () => {
+      contactSection.style.display = 'block';
+      contactSection.scrollIntoView({behavior: "smooth"});
+    });
+
+    // submit success message
+    const form = document.getElementById('supportForm');
+    const successMsg = document.getElementById('success-message');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successMsg.style.display = 'block';
+      form.reset();
+    });
+
+    // FAQ toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const ans = item.querySelector('.faq-answer');
+        ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+  </script>
+</body>
+</html>

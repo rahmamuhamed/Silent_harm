@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporting Tools</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f3f4f6;
+      color: #333;
+    }
+    header {
+      background-color: #7bb4e3;
+      padding: 1rem 2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; }
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 700px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+    }
+    p.intro {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      color: #555;
+    }
+    .note {
+      background-color: #e0f2fe;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid #7bb4e3;
+      margin-bottom: 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    button {
+      background-color: #ec4899;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #db2777;
+    }
+    .success-message {
+      background-color: #d1fae5;
+      color: #065f46;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 0.75rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Silent Harm</h1>
+    <nav>
+      <a href="hi.html">Home</a>
+      <a href="share.html">Sare Your Story</a>
+      <a href="meet.html">Meet the team</a>
+      <a href="test.html">Support & Help</a>
+      <a href="Volunteer.html">Volunteer</a>
+      <a href="rights.html">Volunteer</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+      <a href="futuremesafe.html">future me safe</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>🛡️ Reporting Tools</h2>
+    <p class="intro">Use anonymous tools to report bullying, harassment, or emotional harm. Provide enough info to help us report the case effectively.</p>
+
+    <div class="note">
+      Your report is completely anonymous unless you choose to include your contact info. Thank you for trusting us.
+    </div>
+
+    <form id="reportForm">
+      <label for="type">Type of Incident</label>
+      <select id="type" name="type" required>
+        <option value="">-- Select --</option>
+        <option value="bullying">Bullying</option>
+        <option value="harassment">Harassment</option>
+        <option value="emotional-harm">Emotional Harm</option>
+        <option value="neglect">Family Neglect</option>
+      </select>
+
+      <label for="location">Where did it happen?</label>
+      <input type="text" id="location" name="location" placeholder="e.g. School, Home, Online" required>
+
+      <label for="description">Describe what happened</label>
+      <textarea id="description" name="description" rows="5" placeholder="Write details here..." required></textarea>
+
+      <label for="age">Your Age Group (optional)</label>
+      <select id="age" name="age">
+        <option value="">-- Select --</option>
+        <option value="under-12">Under 12</option>
+        <option value="13-17">13–17</option>
+        <option value="18-24">18–24</option>
+        <option value="25+">25 and older</option>
+      </select>
+
+      <label for="contact">How can we reach you? (Optional)</label>
+      <input type="text" id="contact" name="contact" placeholder="Email or phone number">
+
+      <button type="submit">Submit Report</button>
+      <div class="success-message" id="successMsg">✅ Your report was submitted anonymously. Thank you for your trust.</div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('reportForm');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const requiredFields = ['type', 'location', 'description'];
+      for (const id of requiredFields) {
+        const input = document.getElementById(id);
+        if (!input.value.trim()) {
+          alert('Please fill in all required fields.');
+          input.focus();
+          return;
+        }
+      }
+
+      form.reset();
+      successMsg.style.display = 'block';
+      setTimeout(() => successMsg.style.display = 'none', 5000);
+    });
+  </script>
+</body>
+</html>

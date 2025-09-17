@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diary • Silent Harm</title>
+  <style>
+    :root{
+      --primary:#7bb4e3;
+      --primary-dark:#589bd2;
+      --accent:#ec4899;
+      --bg:#f3f4f6;
+      --card-bg:#ffffff;
+      --muted:#666;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:#222;
+      line-height:1.5;
+    }
+
+    header{
+      background:var(--primary);
+      padding:1rem 1.5rem;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    header h1{margin:0; font-size:1.1rem}
+    nav a{color:white; margin-left:1rem; text-decoration:none; font-weight:700}
+    nav a:hover{color:var(--primary-dark)}
+
+    .page{
+      max-width:1100px;
+      margin:2rem auto;
+      padding:1.5rem;
+    }
+
+    .panel{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      gap:1.5rem;
+      align-items:start;
+    }
+
+    /* sidebar */
+    .sidebar{
+      background:var(--card-bg);
+      padding:1rem;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(18,38,63,0.06);
+      height:fit-content;
+    }
+    .sidebar h3{margin:0 0 .75rem 0; color:#16327a}
+    .diary-list{
+      display:flex;
+      flex-direction:column;
+      gap:0.5rem;
+      max-height:58vh;
+      overflow:auto;
+      padding-right:4px;
+    }
+    .diary-item{
+      background:#fbfdff;
+      padding:.6rem .75rem;
+      border-radius:8px;
+      box-shadow:0 4px 8px rgba(18,38,63,0.03);
+      cursor:pointer;
+      transition:transform .15s ease, background .15s ease;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:0.5rem;
+    }
+    .diary-item:hover{transform:translateY(-3px)}
+    .diary-item .title{font-weight:700; color:#16327a; font-size:0.95rem}
+    .diary-item .meta{font-size:0.8rem; color:var(--muted)}
+
+    .side-controls{display:flex; gap:.5rem; margin-top:.85rem}
+    .btn{
+      padding:.5rem .7rem;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn.primary{background:var(--primary); color:white}
+    .btn.ghost{background:#eef2f6; color:#16327a}
+    .btn.danger{background:#ffe6ea; color:#c53030}
+
+    /* main area */
+    .main{
+      background:var(--card-bg);
+      padding:1.25rem;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(18,38,63,0.06);
+    }
+
+    .row{display:flex; gap:1rem; align-items:center}
+    .field-label{font-weight:700; margin-top:0.6rem; color:#16327a}
+
+    input[type="text"], input[type="date"], textarea, select{
+      width:100%;
+      padding:.75rem;
+      border-radius:8px;
+      border:1px solid #d1d5db;
+      font-size:1rem;
+    }
+    textarea{min-height:220px; resize:vertical}
+
+    .form-actions{display:flex; gap:.5rem; margin-top:0.9rem}
+    .small{font-size:.9rem; color:var(--muted)}
+
+    /* Goals section */
+    .goals{
+      margin-top:1.25rem;
+      padding-top:1rem;
+      border-top:1px dashed #e6eef9;
+    }
+    .goal-item{
+      background:#fbfdff;
+      padding:.6rem .75rem;
+      border-radius:8px;
+      margin-bottom:.5rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:.5rem;
+    }
+    .chip{
+      padding:.25rem .5rem;
+      border-radius:999px;
+      font-size:.8rem;
+      background:#eef6ff; color:#16327a;
+    }
+
+    /* future messages list */
+    .future-list{margin-top:1rem; display:flex; flex-direction:column; gap:.5rem}
+    .future-item{
+      background:#fff7f9; padding:.6rem .75rem; border-radius:8px; display:flex; justify-content:space-between; align-items:center;
+    }
+
+    /* modal for due future messages */
+    .modal{
+      position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+      background:rgba(4,8,15,0.45); padding:1rem; visibility:hidden; opacity:0; transition:opacity .18s ease;
+    }
+    .modal.open{visibility:visible; opacity:1}
+    .modal-card{
+      width:100%; max-width:560px; background:var(--card-bg); padding:1.2rem; border-radius:12px;
+      box-shadow:0 8px 28px rgba(18,38,63,0.2);
+    }
+    .modal-card h3{margin-top:0; color:#16327a}
+    .modal-actions{display:flex; gap:.5rem; justify-content:flex-end; margin-top:.75rem}
+
+    /* responsive */
+    @media (max-width:880px){
+      .panel{grid-template-columns: 1fr; }
+      .diary-list{max-height:220px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Silent Harm</h1>
+    <nav>
+      <a href="hi.html">Home</a>
+      <a href="share.html">Share Your Story</a>
+      <a href="reporting.html">Report</a>
+      <a href="rights.html">Know Your Rights</a>
+      <a href="meet.html">Meet the Team</a>
+      <a href="Volunteer.html">Volunteer</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+      <a href="test.html">Support & Help</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div class="panel">
+      <!-- Sidebar: list of diaries + controls -->
+      <aside class="sidebar" aria-label="Diary sidebar">
+        <h3>My Diaries</h3>
+        <div class="diary-list" id="diaryList">
+          <!-- dynamically filled -->
+        </div>
+
+        <div class="side-controls">
+          <button class="btn primary" id="newDiaryBtn">New</button>
+          <button class="btn ghost" id="exportBtn" title="Export all (JSON)">Export</button>
+          <button class="btn ghost" id="importBtn" title="Import JSON">Import</button>
+        </div>
+
+        <hr style="margin:10px 0; border:none; border-top:1px dashed #eef4fb" />
+
+        <h3>Future Messages</h3>
+        <div class="future-list" id="futureList">
+          <!-- future messages -->
+        </div>
+        <button class="btn ghost" id="newFutureBtn" style="margin-top:.5rem">Write Future Message</button>
+
+        <hr style="margin:10px 0; border:none; border-top:1px dashed #eef4fb" />
+
+        <h3>Goals & Dreams</h3>
+        <div id="goalsList" style="margin-top:.5rem">
+          <!-- goals -->
+        </div>
+        <div style="display:flex; gap:.5rem; margin-top:.6rem">
+          <button class="btn ghost" id="newGoalBtn">Add Goal</button>
+          <button class="btn ghost" id="clearDoneGoalsBtn">Clear Done</button>
+        </div>
+      </aside>
+
+      <!-- Main editor & goals -->
+      <section class="main" aria-label="Diary editor">
+        <div>
+          <div class="row" style="justify-content:space-between; align-items:flex-end">
+            <div style="flex:1;">
+              <label class="field-label" for="diaryTitle">Title</label>
+              <input id="diaryTitle" type="text" placeholder="Write a title for this diary..." />
+            </div>
+            <div style="width:200px;">
+              <label class="field-label" for="diaryDate">Date</label>
+              <input id="diaryDate" type="date" />
+            </div>
+          </div>
+
+          <label class="field-label" for="diaryContent">Content</label>
+          <textarea id="diaryContent" placeholder="Write your entry here..."></textarea>
+
+          <div class="form-actions" style="margin-bottom:1rem">
+            <button class="btn primary" id="saveBtn">Save</button>
+            <button class="btn ghost" id="deleteBtn">Delete</button>
+            <div style="flex:1"></div>
+            <div class="small" id="lastSavedInfo"></div>
+          </div>
+        </div>
+
+        <!-- Goals editor -->
+        <div class="goals" aria-label="Goals">
+          <h3 style="margin:0 0 .6rem 0; color:#16327a">Goals & Dreams</h3>
+
+          <div style="display:flex; gap:.6rem; align-items:center; margin-bottom:.6rem">
+            <input id="goalText" type="text" placeholder="Add a new goal or dream..." />
+            <select id="goalStatus" style="width:150px">
+              <option value="planned">Planned</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+            <button class="btn primary" id="addGoalBtn">Add</button>
+          </div>
+
+          <div id="goalsContainer"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- modal for due future messages -->
+  <div class="modal" id="futureModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" id="modalCard">
+      <h3 id="modalTitle">Future message</h3>
+      <div id="modalBody" style="white-space:pre-wrap; color:#333; margin-top:.5rem"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="modalClose">Close</button>
+        <button class="btn primary" id="modalArchive">Archive</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- hidden file input for import -->
+  <input type="file" id="importFile" accept="application/json" style="display:none" />
+
+  <script>
+    /* Storage keys */
+    const STORAGE_DIARIES = 'silent_diaries_v1';
+    const STORAGE_FUTURE = 'silent_future_v1';
+    const STORAGE_GOALS = 'silent_goals_v1';
+
+    /* UI elements */
+    const diaryListEl = document.getElementById('diaryList');
+    const diaryTitleEl = document.getElementById('diaryTitle');
+    const diaryDateEl = document.getElementById('diaryDate');
+    const diaryContentEl = document.getElementById('diaryContent');
+    const saveBtn = document.getElementById('saveBtn');
+    const newDiaryBtn = document.getElementById('newDiaryBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const lastSavedInfo = document.getElementById('lastSavedInfo');
+
+    const futureListEl = document.getElementById('futureList');
+    const newFutureBtn = document.getElementById('newFutureBtn');
+    const futureModal = document.getElementById('futureModal');
+    const modalBody = document.getElementById('modalBody');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalClose = document.getElementById('modalClose');
+    const modalArchive = document.getElementById('modalArchive');
+
+    const goalsListEl = document.getElementById('goalsContainer');
+    const newGoalBtn = document.getElementById('newGoalBtn');
+    const goalTextEl = document.getElementById('goalText');
+    const goalStatusEl = document.getElementById('goalStatus');
+    const addGoalBtn = document.getElementById('addGoalBtn');
+    const clearDoneGoalsBtn = document.getElementById('clearDoneGoalsBtn');
+
+    const exportBtn = document.getElementById('exportBtn');
+    const importBtn = document.getElementById('importBtn');
+    const importFile = document.getElementById('importFile');
+
+    /* In-memory state */
+    let diaries = []; // {id, title, content, date, updatedAt}
+    let currentDiaryId = null;
+    let futureMessages = []; // {id, text, targetDate, archived}
+    let goals = []; // {id, text, status, createdAt}
+
+    /* utils */
+    function uid(prefix='id'){
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,7);
+    }
+    function saveState(){
+      localStorage.setItem(STORAGE_DIARIES, JSON.stringify(diaries));
+      localStorage.setItem(STORAGE_FUTURE, JSON.stringify(futureMessages));
+      localStorage.setItem(STORAGE_GOALS, JSON.stringify(goals));
+    }
+    function loadState(){
+      try{
+        diaries = JSON.parse(localStorage.getItem(STORAGE_DIARIES)) || [];
+        futureMessages = JSON.parse(localStorage.getItem(STORAGE_FUTURE)) || [];
+        goals = JSON.parse(localStorage.getItem(STORAGE_GOALS)) || [];
+      }catch(e){
+        console.error('load error', e);
+        diaries = []; futureMessages = []; goals = [];
+      }
+    }
+
+    /* render functions */
+    function renderDiaryList(){
+      diaryListEl.innerHTML = '';
+      if(diaries.length === 0){
+        diaryListEl.innerHTML = '<div class="small" style="color:var(--muted)">No entries yet. Click New to start.</div>';
+        return;
+      }
+      // sort by updatedAt desc
+      const sorted = [...diaries].sort((a,b)=> b.updatedAt - a.updatedAt);
+      sorted.forEach(d => {
+        const item = document.createElement('div');
+        item.className = 'diary-item';
+        item.dataset.id = d.id;
+
+        const left = document.createElement('div');
+        left.style.display='flex';
+        left.style.flexDirection='column';
+        const t = document.createElement('div'); t.className='title'; t.textContent = d.title || '(Untitled)';
+        const m = document.createElement('div'); m.className='meta'; m.textContent = new Date(d.updatedAt).toLocaleString();
+        left.appendChild(t); left.appendChild(m);
+
+        const right = document.createElement('div');
+        right.style.display='flex'; right.style.gap='6px';
+        const editBtn = document.createElement('button'); editBtn.className='btn ghost'; editBtn.textContent='Open';
+        editBtn.onclick = (e)=>{ e.stopPropagation(); openDiary(d.id); };
+        const delBtn = document.createElement('button'); delBtn.className='btn danger'; delBtn.textContent='Del';
+        delBtn.onclick = (e)=>{ e.stopPropagation(); if(confirm('Delete this diary?')) deleteDiary(d.id); };
+
+        right.appendChild(editBtn); right.appendChild(delBtn);
+
+        item.appendChild(left); item.appendChild(right);
+        item.onclick = ()=> openDiary(d.id);
+        diaryListEl.appendChild(item);
+      });
+    }
+
+    function renderFutureList(){
+      futureListEl.innerHTML = '';
+      if(futureMessages.length === 0){
+        futureListEl.innerHTML = '<div class="small" style="color:var(--muted)">No future messages yet.</div>';
+        return;
+      }
+      const sorted = [...futureMessages].sort((a,b)=> new Date(a.targetDate) - new Date(b.targetDate));
+      sorted.forEach(f=>{
+        const el = document.createElement('div'); el.className='future-item';
+        const left = document.createElement('div');
+        left.style.display='flex'; left.style.flexDirection='column';
+        const t = document.createElement('div'); t.style.fontWeight='700'; t.textContent = (f.targetDate || 'No date') + ' — ' + (f.text.slice(0,60) || '(empty)');
+        const s = document.createElement('div'); s.className='small'; s.style.color='var(--muted)'; s.textContent = f.archived ? 'Archived' : '';
+        left.appendChild(t); left.appendChild(s);
+
+        const right = document.createElement('div');
+        const openBtn = document.createElement('button'); openBtn.className='btn ghost'; openBtn.textContent='Open';
+        openBtn.onclick = ()=> showFutureModal(f.id);
+        const delBtn = document.createElement('button'); delBtn.className='btn danger'; delBtn.textContent='Del';
+        delBtn.onclick = ()=>{ if(confirm('Delete this future message?')) { futureMessages = futureMessages.filter(x=>x.id!==f.id); saveState(); renderFutureList(); } };
+
+        right.appendChild(openBtn); right.appendChild(delBtn);
+        el.appendChild(left); el.appendChild(right);
+        futureListEl.appendChild(el);
+      });
+
+    }
+
+    function renderGoals(){
+      goalsListEl.innerHTML = '';
+      if(goals.length === 0){
+        goalsListEl.innerHTML = '<div class="small" style="color:var(--muted)">No goals yet.</div>';
+        return;
+      }
+      const sorted = [...goals].sort((a,b)=> a.createdAt - b.createdAt);
+      sorted.forEach(g=>{
+        const el = document.createElement('div'); el.className='goal-item';
+        const left = document.createElement('div'); left.style.display='flex'; left.style.flexDirection='column';
+        const t = document.createElement('div'); t.style.fontWeight='700'; t.textContent = g.text;
+        const meta = document.createElement('div'); meta.className='small'; meta.textContent = new Date(g.createdAt).toLocaleDateString() + ' • ' + g.status;
+        left.appendChild(t); left.appendChild(meta);
+
+        const right = document.createElement('div'); right.style.display='flex'; right.style.gap='6px';
+        const toggle = document.createElement('button'); toggle.className='btn ghost'; toggle.textContent = g.status === 'done' ? 'Undo' : 'Done';
+        toggle.onclick = ()=> { g.status = g.status === 'done' ? 'planned' : 'done'; saveState(); renderGoals(); renderGoalContainer(); };
+        const edit = document.createElement('button'); edit.className='btn ghost'; edit.textContent='Edit';
+        edit.onclick = ()=> {
+          const newText = prompt('Edit goal text', g.text);
+          if(newText !== null){ g.text = newText.trim(); saveState(); renderGoals(); renderGoalContainer(); }
+        };
+        const del = document.createElement('button'); del.className='btn danger'; del.textContent='Del';
+        del.onclick = ()=> { if(confirm('Delete this goal?')) { goals = goals.filter(x=>x.id!==g.id); saveState(); renderGoals(); renderGoalContainer(); }};
+
+        right.appendChild(toggle); right.appendChild(edit); right.appendChild(del);
+
+        el.appendChild(left); el.appendChild(right);
+        goalsListEl.appendChild(el);
+      });
+    }
+
+    /* main editor functions */
+    function openDiary(id){
+      const d = diaries.find(x=>x.id===id);
+      if(!d) return;
+      currentDiaryId = d.id;
+      diaryTitleEl.value = d.title || '';
+      diaryDateEl.value = d.date || '';
+      diaryContentEl.value = d.content || '';
+      lastSavedInfo.textContent = 'Last saved: ' + new Date(d.updatedAt).toLocaleString();
+      // scroll to editor
+      diaryTitleEl.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    function clearEditor(){
+      currentDiaryId = null;
+      diaryTitleEl.value = '';
+      diaryDateEl.value = '';
+      diaryContentEl.value = '';
+      lastSavedInfo.textContent = '';
+    }
+
+    function saveDiary(){
+      const title = diaryTitleEl.value.trim();
+      const date = diaryDateEl.value;
+      const content = diaryContentEl.value.trim();
+      if(!content){
+        if(!confirm('The content is empty. Save anyway?')) return;
+      }
+
+      if(currentDiaryId){
+        const d = diaries.find(x=>x.id===currentDiaryId);
+        if(d){
+          d.title = title;
+          d.date = date;
+          d.content = content;
+          d.updatedAt = Date.now();
+        }
+      } else {
+        const newD = { id: uid('diary'), title:title, date:date, content:content, updatedAt: Date.now() };
+        diaries.push(newD);
+        currentDiaryId = newD.id;
+      }
+      saveState();
+      renderDiaryList();
+      lastSavedInfo.textContent = 'Last saved: ' + new Date().toLocaleString();
+      alert('Saved successfully.');
+    }
+
+    function deleteDiary(id){
+      diaries = diaries.filter(x=> x.id !== id);
+      saveState();
+      renderDiaryList();
+      if(currentDiaryId === id) clearEditor();
+    }
+
+    /* future messages */
+    function showFutureModal(id){
+      const f = futureMessages.find(x=>x.id===id);
+      if(!f) return;
+      modalTitle.textContent = 'Message for ' + (f.targetDate || '');
+      modalBody.textContent = f.text || '(empty)';
+      futureModal.classList.add('open');
+      futureModal.setAttribute('aria-hidden','false');
+
+      modalArchive.onclick = ()=>{
+        f.archived = true;
+        saveState();
+        renderFutureList();
+        futureModal.classList.remove('open');
+      };
+    }
+
+    modalClose.onclick = ()=> {
+      futureModal.classList.remove('open');
+      futureModal.setAttribute('aria-hidden','true');
+    };
+
+    function newFutureMessage(){
+      const text = prompt('Write your future message:');
+      if(text === null) return;
+      const targetDate = prompt('Target date (YYYY-MM-DD) — the message will be shown on or after this date. Leave blank for no date:');
+      const id = uid('future');
+      futureMessages.push({id, text, targetDate: targetDate || '', archived:false});
+      saveState();
+      renderFutureList();
+    }
+
+    /* goals */
+    function addGoal(){
+      const text = goalTextEl.value.trim();
+      if(!text) { alert('Please write the goal text.'); return; }
+      const status = goalStatusEl.value || 'planned';
+      const g = { id: uid('goal'), text, status, createdAt: Date.now() };
+      goals.push(g);
+      saveState();
+      goalTextEl.value = '';
+      renderGoals();
+      renderGoalContainer();
+    }
+
+    function renderGoalContainer(){
+      // show small compact view (titles) in sidebar (for quick glance)
+      const container = document.getElementById('goalsList');
+      container.innerHTML = '';
+      if(goals.length === 0){ container.innerHTML = '<div class="small" style="color:var(--muted)">No goals yet.</div>'; return; }
+      goals.slice(0,6).forEach(g=>{
+        const el = document.createElement('div'); el.style.display='flex'; el.style.justifyContent='space-between'; el.style.alignItems='center'; el.style.marginBottom='.5rem';
+        const left = document.createElement('div'); left.textContent = g.text; left.style.fontSize='0.95rem';
+        const chip = document.createElement('div'); chip.className='chip'; chip.textContent = g.status;
+        el.appendChild(left); el.appendChild(chip);
+        container.appendChild(el);
+      });
+    }
+
+    /* export / import */
+    function exportAll(){
+      const payload = { diaries, futureMessages, goals, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'silentharm_backup_' + new Date().toISOString().slice(0,10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+    function importFileHandler(evt){
+      const file = evt.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = (e)=>{
+        try{
+          const data = JSON.parse(e.target.result);
+          if(data.diaries && data.futureMessages && data.goals){
+            if(confirm('This will replace your local diaries, future messages and goals. Continue?')){
+              diaries = data.diaries;
+              futureMessages = data.futureMessages;
+              goals = data.goals;
+              saveState();
+              renderAll();
+              alert('Import successful.');
+            }
+          } else {
+            alert('Invalid file format.');
+          }
+        }catch(err){
+          alert('Failed to read file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* check due future messages on load */
+    function checkDueFutureMessages(){
+      const today = new Date();
+      const due = futureMessages.filter(f => !f.archived && f.targetDate && new Date(f.targetDate) <= today);
+      if(due.length > 0){
+        // show first due message
+        const first = due[0];
+        modalTitle.textContent = 'Message due — ' + (first.targetDate||'');
+        modalBody.textContent = first.text || '(empty)';
+        futureModal.classList.add('open');
+        futureModal.setAttribute('aria-hidden','false');
+        modalArchive.onclick = ()=>{
+          first.archived = true;
+          saveState();
+          renderFutureList();
+          futureModal.classList.remove('open');
+        };
+      }
+    }
+
+    /* initial setup */
+    function renderAll(){
+      renderDiaryList();
+      renderFutureList();
+      renderGoals();
+      renderGoalContainer();
+    }
+
+    /* event listeners */
+    newDiaryBtn.addEventListener('click', ()=>{
+      clearEditor();
+      diaryTitleEl.focus();
+    });
+    saveBtn.addEventListener('click', saveDiary);
+    deleteBtn.addEventListener('click', ()=>{
+      if(!currentDiaryId){ alert('No diary selected to delete.'); return; }
+      if(confirm('Delete this diary permanently?')){
+        deleteDiary(currentDiaryId);
+      }
+    });
+
+    newFutureBtn.addEventListener('click', newFutureMessage);
+
+    addGoalBtn.addEventListener('click', addGoal);
+    newGoalBtn.addEventListener('click', ()=> { goalTextEl.focus(); });
+
+    clearDoneGoalsBtn.addEventListener('click', ()=>{
+      if(!confirm('Remove all goals marked done?')) return;
+      goals = goals.filter(g=> g.status !== 'done');
+      saveState(); renderGoals(); renderGoalContainer();
+    });
+
+    exportBtn.addEventListener('click', exportAll);
+    importBtn.addEventListener('click', ()=> importFile.click());
+    importFile.addEventListener('change', importFileHandler);
+
+    // keyboard shortcut: Ctrl+S to save
+    document.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){
+        e.preventDefault();
+        saveDiary();
+      }
+    });
+
+    // load on start
+    loadState();
+    renderAll();
+    checkDueFutureMessages();
+
+    // make sure UI stays saved on unload
+    window.addEventListener('beforeunload', ()=> saveState());
+  </script>
+</body>
+</html>

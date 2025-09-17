@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Support & Help — Silent Harm</title>
+  <style>
+    :root{
+      --primary:#7bb4e3;
+      --primary-dark:#589bd2;
+      --accent:#ec4899;
+      --bg:#f3f4f6;
+      --card-bg:#ffffff;
+      --muted:#666;
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:#222;
+      line-height:1.6;
+    }
+    a{color:inherit}
+
+    /* Header */
+    header{
+      background:var(--primary);
+      padding:1.2rem 2rem;
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    header h1{margin:0;font-size:1.25rem}
+    nav a{
+      color:white;
+      margin-left:1.2rem;
+      text-decoration:none;
+      font-weight:700;
+      transition:color .25s ease;
+    }
+    nav a:hover{color:var(--primary-dark)}
+
+    /* Container */
+    .container{
+      max-width:1000px;
+      margin:3rem auto;
+      padding:3rem;
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(18,38,63,0.06);
+      overflow:visible;
+    }
+
+    h2{
+      text-align:center;
+      color:#16327a;
+      margin-bottom:1.6rem;
+      font-size:2rem;
+    }
+
+    /* Intro card */
+    .intro-card{
+      background:#e8f6ff;
+      border-left:6px solid var(--primary);
+      padding:2rem;
+      border-radius:10px;
+      margin-bottom:2.5rem;
+      text-align:center;
+      font-size:1.12rem;
+      box-shadow:0 4px 10px rgba(18,38,63,0.04);
+      transform:translateY(0);
+      opacity:0;
+      transition:opacity .6s ease, transform .6s ease;
+    }
+    .intro-card.visible{opacity:1; transform:translateY(0)}
+
+    /* Grid cards */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:1.75rem;
+      margin-bottom:2.75rem;
+    }
+    .card{
+      background:#fbfdff;
+      padding:1.75rem;
+      border-radius:10px;
+      box-shadow:0 4px 12px rgba(18,38,63,0.04);
+      transition:transform .28s ease, box-shadow .28s ease, background .2s ease;
+      opacity:0;
+      transform: translateY(10px);
+    }
+    .card.visible{opacity:1; transform:translateY(0)}
+    .card:hover{transform:translateY(-6px); box-shadow:0 10px 24px rgba(18,38,63,0.09)}
+    .card h3{color:#2563eb; margin-top:0; font-size:1.25rem; margin-bottom:.6rem}
+    .card ul{padding-left:1rem; margin:0}
+    .card ul li{margin-bottom:.45rem; font-size:1rem}
+
+    /* FAQ */
+    .faq{margin-bottom:2.5rem}
+    .faq h3{color:#16327a; text-align:center; font-size:1.6rem; margin-bottom:1rem}
+    .faq-item{
+      background:#fbfdff;
+      padding:1.1rem;
+      border-radius:8px;
+      margin-bottom:0.8rem;
+      cursor:pointer;
+      transition:background .22s ease;
+    }
+    .faq-item:hover{background:#f3f7fb}
+    .faq-question{font-weight:700; color:#2563eb}
+    .faq-answer{display:none; margin-top:.6rem; color:#444}
+
+    /* Show form button */
+    .show-form-btn{
+      display:block;
+      margin:0 auto 1.25rem auto;
+      background:var(--primary);
+      color:white;
+      border:none;
+      padding:.85rem 1.25rem;
+      font-weight:700;
+      border-radius:10px;
+      cursor:pointer;
+      transition:background .2s ease, transform .12s ease;
+    }
+    .show-form-btn:hover{background:var(--primary-dark); transform:scale(1.02)}
+
+    /* Contact section (hidden initially) */
+    #contact-section{
+      background: #f6fbff;
+      padding:2.5rem;
+      border-radius:12px;
+      margin-top:1.25rem;
+      box-shadow:0 6px 18px rgba(18,38,63,0.04);
+      max-width:900px;
+      margin-left:auto; margin-right:auto;
+      opacity:0;
+      transform:translateY(8px);
+      transition:opacity .45s ease, transform .45s ease;
+      display:block;
+    }
+    #contact-section.visible{opacity:1; transform:translateY(0)}
+
+    #contact-section h3{text-align:center; color:#16327a; font-size:1.5rem; margin-bottom:1rem}
+
+    label{display:block; font-weight:700; margin-bottom:.45rem; margin-top:1rem}
+    input, select, textarea{
+      width:100%;
+      padding:.75rem;
+      margin-bottom:1rem;
+      border:1px solid #d1d5db;
+      border-radius:8px;
+      font-size:1rem;
+    }
+
+    button[type="submit"]{
+      background:var(--accent);
+      color:white;
+      padding:.85rem 1.25rem;
+      font-size:1rem;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      transition:background .2s ease, transform .12s ease;
+    }
+    button[type="submit"]:hover{background:#c32f74; transform:scale(1.03)}
+    button[disabled]{opacity:.7; cursor:not-allowed}
+
+    /* Success / error messages */
+    .message{
+      display:none;
+      margin-top:1rem;
+      text-align:center;
+      font-weight:700;
+    }
+    .message.success{color:green}
+    .message.error{color:#c53030}
+
+    /* Supportive phrases */
+    .support-phrase{
+      text-align:center;
+      color:var(--muted);
+      margin-top:1rem;
+      font-size:.95rem;
+    }
+
+    /* Back to top */
+    #backToTop{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      background:var(--primary);
+      color:white;
+      border:none;
+      padding:.6rem .8rem;
+      border-radius:8px;
+      cursor:pointer;
+      display:none;
+      box-shadow:0 8px 20px rgba(18,38,63,0.12);
+      transition:transform .12s ease, opacity .12s ease;
+    }
+    #backToTop:hover{transform:translateY(-4px)}
+
+    /* Responsive tweaks */
+    @media (max-width:640px){
+      .container{padding:1.5rem; margin:1.5rem}
+      h2{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Silent Harm</h1>
+    <nav>
+      <a href="hi.html">Home</a>
+      <a href="share.html">Share Your Story</a>
+      <a href="reporting.html">Report</a>
+      <a href="rights.html">Know Your Rights</a>
+      <a href="meet.html">Meet the Team</a>
+      <a href="Volunteer.html">Volunteer</a>
+      <a href="mindmirror.html">Mind Mirror</a>
+      <a href="futuremesafe.html">Future Me Safe</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Support & Help</h2>
+
+    <!-- intro card -->
+    <div class="intro-card" id="introCard">
+      We know life can be heavy sometimes.
+      This page is here to remind you that you are not alone.
+      Whenever you feel lost or unheard, we are here to listen and support you.
+    </div>
+
+    <!-- help sections -->
+    <section class="grid" id="cardsGrid">
+      <div class="card">
+        <h3>Emergency Helplines</h3>
+        <ul>
+          <li>Child Helpline (Egypt): <strong>16000</strong></li>
+          <li>Psychological Support: <strong>08008880700</strong></li>
+          <li>Cybercrime Hotline: <strong>108</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Mental Health Tips</h3>
+        <ul>
+          <li>Talk to someone you trust regularly</li>
+          <li>Write your feelings down in a private journal</li>
+          <li>Practice deep breathing or short meditations</li>
+          <li>Limit social media when overwhelmed</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Professional Support</h3>
+        <ul>
+          <li><a href="https://nccm-egypt.org" target="_blank">NCCM – Childhood & Motherhood Council</a></li>
+          <li><a href="https://befrienders.org" target="_blank">Befrienders Worldwide</a></li>
+          <li><a href="https://7cups.com" target="_blank">7 Cups – Free Online Therapy</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" aria-labelledby="faqTitle">
+      <h3 id="faqTitle">Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <div class="faq-question">Is my identity safe when I share my story?</div>
+        <div class="faq-answer">Yes. Privacy is a top priority. Stories can be shared anonymously without personal data.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long does it take to get a reply?</div>
+        <div class="faq-answer">Usually within 2–3 days, depending on request volume.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I delete my shared story later?</div>
+        <div class="faq-answer">Yes. You can request removal at any time by contacting the team.</div>
+      </div>
+    </section>
+
+    <!-- show form button -->
+    <button class="show-form-btn" id="showFormBtn">Request Private Support</button>
+
+    <!-- Contact Form Section (initially hidden with fade-in) -->
+    <section id="contact-section" aria-labelledby="contactTitle" role="region">
+      <h3 id="contactTitle">Request Private Support</h3>
+
+      <form id="supportForm">
+        <label for="name">Your Name (optional)</label>
+        <input type="text" id="name" name="name" placeholder="First name or nickname">
+
+        <label for="reason">What do you need support with?</label>
+        <select id="reason" name="reason" required>
+          <option value="">-- Select --</option>
+          <option value="bullying">Bullying</option>
+          <option value="harassment">Harassment</option>
+          <option value="mental">Mental Health</option>
+          <option value="neglect">Family Neglect</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Describe how we can help..." required></textarea>
+
+        <label for="email">Email (to respond)</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+        <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.5rem;">
+          <button type="submit" id="submitBtn">Send Request</button>
+          <button type="button" id="cancelBtn" style="background:#e5e7eb; color:#111; border:none; padding:.75rem 1rem; border-radius:8px; cursor:pointer;">Cancel</button>
+        </div>
+      </form>
+
+      <div id="success-message" class="message success">تم إرسال طلبك بنجاح. سنقوم بالتواصل معك قريبًا.</div>
+      <div id="error-message" class="message error">فشل الإرسال. الرجاء المحاولة لاحقًا.</div>
+
+      <div class="support-phrase" id="supportPhrase"></div>
+
+      <p class="note" style="margin-top:1.25rem; text-align:center; color:var(--muted)">
+        We do not collect or store personal data unless you choose to share it. Your privacy is our priority.
+      </p>
+    </section>
+  </main>
+
+  <button id="backToTop" aria-label="Back to top">Top</button>
+
+  <!-- EmailJS SDK (لا تنسي تغيري القيم تحت) -->
+  <script type="text/javascript" src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+
+  <script>
+    // ========== INITIAL UI BEHAVIOR ==========
+    const introCard = document.getElementById('introCard');
+    const cards = document.querySelectorAll('.card');
+    const showFormBtn = document.getElementById('showFormBtn');
+    const contactSection = document.getElementById('contact-section');
+    const supportForm = document.getElementById('supportForm');
+    const successMsg = document.getElementById('success-message');
+    const errorMsg = document.getElementById('error-message');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const backToTop = document.getElementById('backToTop');
+    const supportPhraseEl = document.getElementById('supportPhrase');
+
+    // fade-in intro and cards on load
+    window.addEventListener('load', () => {
+      setTimeout(()=> introCard.classList.add('visible'), 120);
+      cards.forEach((c, i) => setTimeout(()=> c.classList.add('visible'), 160 + i*120));
+      // set initial supportive phrase
+      showRandomSupportivePhrase();
+    });
+
+    // show/hide back to top button
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backToTop.style.display = 'block'; else backToTop.style.display = 'none';
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const ans = item.querySelector('.faq-answer');
+        const currentlyOpen = ans.style.display === 'block';
+        // close others
+        document.querySelectorAll('.faq-answer').forEach(a=> a.style.display='none');
+        ans.style.display = currentlyOpen ? 'none' : 'block';
+      });
+    });
+
+    // show contact section with fade-in
+    showFormBtn.addEventListener('click', () => {
+      contactSection.classList.add('visible');
+      contactSection.scrollIntoView({behavior:'smooth', block:'center'});
+      showFormBtn.style.display = 'none';
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      // hide form and reset
+      contactSection.classList.remove('visible');
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      supportForm.reset();
+      showFormBtn.style.display = 'block';
+      supportPhraseEl.textContent = '';
+      setTimeout(()=> showRandomSupportivePhrase(), 300);
+      window.scrollTo({top:document.querySelector('.container').offsetTop, behavior:'smooth'});
+    });
+
+    // supportive phrases (rotate)
+    const supportivePhrases = [
+      "You matter. It is okay to ask for help.",
+      "Your feelings are valid.",
+      "Asking for support is a sign of strength.",
+      "You are not alone in this."
+    ];
+    function showRandomSupportivePhrase(){
+      const txt = supportivePhrases[Math.floor(Math.random()*supportivePhrases.length)];
+      supportPhraseEl.textContent = txt;
+    }
+
+    // ========== EMAILJS CONFIGURATION ==========
+    // 1) سجّلي في emailjs.com وانشئي Service وTemplate
+    // 2) ضعي القيم المناسبة في السطور التالية:
+    const EMAILJS_PUBLIC_KEY = "AGV-mBQ2RoS01m-LT";
+    const EMAILJS_SERVICE_ID = "service_c7tbkvp";
+    const EMAILJS_TEMPLATE_ID = "template_g19s9ge";
+
+    // Initialize EmailJS
+    (function(){
+      if (emailjs && EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+      } else {
+        console.warn("EmailJS not initialized. Replace YOUR_PUBLIC_KEY with your actual public key.");
+      }
+    })();
+
+    // ========== FORM SUBMIT HANDLER (EmailJS) ==========
+    supportForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+
+      // basic client-side validation
+      const name = supportForm.name.value.trim();
+      const reason = supportForm.reason.value;
+      const message = supportForm.message.value.trim();
+      const email = supportForm.email.value.trim();
+
+      if (!email || !message || !reason) {
+        errorMsg.textContent = "Please complete the required fields.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      // disable button while sending
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      // template parameters — make sure your EmailJS template uses the same variable names
+      const templateParams = {
+        name: name || "Anonymous",
+        reason: reason,
+        message: message,
+        reply_to: email
+      };
+
+      try {
+        if (!emailjs || EMAILJS_PUBLIC_KEY === "YOUR_PUBLIC_KEY") {
+          // EmailJS not configured locally — show helpful error
+          throw new Error("EmailJS not configured. Replace keys in the code with your values from emailjs.com.");
+        }
+
+        const resp = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+        // success
+        successMsg.style.display = "block";
+        errorMsg.style.display = "none";
+        supportForm.reset();
+        showRandomSupportivePhrase();
+        // restore submit button
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Request";
+        // scroll to success
+        successMsg.scrollIntoView({behavior:'smooth', block:'center'});
+      } catch (err) {
+        console.error(err);
+        errorMsg.textContent = "Failed to send. Please try again later.";
+        errorMsg.style.display = "block";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Request";
+      }
+    });
+  </script>
+</body>
+</html>
